@@ -4,9 +4,8 @@ name: Java CI with Gradle
 
 on:
   push:
-    branches: [ master ]
-  pull_request:
-    branches: [ master ]
+    tags:
+      - 'v*'     # Only run when pushing a version tag like v1.2.3
 
 jobs:
   build-java:
@@ -33,11 +32,17 @@ jobs:
         username: ${{ secrets.DOCKER_USER }}
         password: ${{ secrets.DOCKER_PWD }}
 
-    - name: Build Docker image
+    - name: Set up QEMU
+      uses: docker/setup-qemu-action@v3
+
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@v3
+
+    - name: Build and Push Docker Image
       uses: docker/build-push-action@v5
       with:
         context: .
         push: true
+        platforms: linux/amd64,linux/arm64
         tags: |
-          anusrini/java-gradle-app:latest
-          anusrini/java-gradle-app:build-${{ github.run_number }}
+          anusrini/java-gradle-app:${{ github.ref_name }}
