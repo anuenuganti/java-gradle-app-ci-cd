@@ -33,10 +33,9 @@ jobs:
       with:
         image: anusrini/java-gradle-app
         tags: latest,build-${{ github.run_number }}
+        addLatest: false 
         registry: docker.io
         username: ${{ secrets.DOCKER_USER }}
         password: ${{ secrets.DOCKER_PWD }}
-        tag_semver: false 
-        tag_latest: false 
         
          
