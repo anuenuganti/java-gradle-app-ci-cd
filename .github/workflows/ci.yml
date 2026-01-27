@@ -36,4 +36,7 @@ jobs:
         registry: docker.io
         username: ${{ secrets.DOCKER_USER }}
         password: ${{ secrets.DOCKER_PWD }}
+        tag_semver: false 
+        tag_latest: false 
+        
          
